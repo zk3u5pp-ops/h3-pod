@@ -5,6 +5,12 @@
 #   text encoder: Comfy-Org/Qwen-Image_ComfyUI qwen_2.5_vl_7b_fp8_scaled.safetensors
 #   vae: Comfy-Org/Qwen-Image_ComfyUI qwen_image_vae.safetensors
 #   loras: lightx2v/Qwen-Image-Edit-2511-Lightning 4steps + 8steps (bf16)
+#          + SexGod Female Nudity v2.0 (Gotlayeh/loras, 2.36GB) + Unblur-Upscale _10/_20
+#            (prithivMLmods/Qwen-Image-Edit-2511-Unblur-Upscale, 236MB each)
+#            for QwenEdit_RealAnatomy_GGUF_8step.json (2026-11-28, speed priority:
+#            Lightning 8 steps + SexGod + Unblur _10, ~50s/image). _20 is kept
+#            for a future 25-step RealAnatomy version. Without these lines a Pod
+#            restart (disk wipes on stop) would lose the RealAnatomy LoRAs.
 # Idempotent: safe to re-run. Logs to /workspace/setup_qwen.log.
 # Prints SETUP_DONE only if ComfyUI is up on port 8188.
 set -eu
@@ -71,6 +77,10 @@ hf_get Comfy-Org/Qwen-Image_ComfyUI split_files/text_encoders/qwen_2.5_vl_7b_fp8
 hf_get Comfy-Org/Qwen-Image_ComfyUI split_files/vae/qwen_image_vae.safetensors vae
 hf_get lightx2v/Qwen-Image-Edit-2511-Lightning Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors loras
 hf_get lightx2v/Qwen-Image-Edit-2511-Lightning Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors loras
+# RealAnatomy (SexGod v2.0 + Unblur-Upscale, added 2026-11-28)
+hf_get Gotlayeh/loras SEXGOD_FemaleNudity_QwenEdit_2511_v2.safetensors loras
+hf_get prithivMLmods/Qwen-Image-Edit-2511-Unblur-Upscale Qwen-Image-Edit-Unblur-Upscale_10.safetensors loras
+hf_get prithivMLmods/Qwen-Image-Edit-2511-Unblur-Upscale Qwen-Image-Edit-Unblur-Upscale_20.safetensors loras
 echo "--- Model files on disk ---"
 du -sh /workspace/ComfyUI/models/*
 ls -la /workspace/ComfyUI/models/diffusion_models /workspace/ComfyUI/models/text_encoders /workspace/ComfyUI/models/vae /workspace/ComfyUI/models/loras
